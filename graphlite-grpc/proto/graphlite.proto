@@ -1,0 +1,37 @@
+//proto3 - the modern version of Protocol Buffers
+syntax = "proto3"; 
+// Package name  
+package graphlite; 
+
+// SERVICE DEFINITION
+service QueryService{
+    // RPC method: ExecuteQuery 
+    // Takes a QueryRequest and returns a QueryResponse
+    // (unary = one request, one response - not streaming)
+
+    rpc ExecuteQuery(QueryRequest) returns (QueryResponse);
+}
+
+// Request message - What the client sends to the sever 
+message QueryRequest {
+    // The  GQL query string (example: "MATCH (n) RETURN n")
+    string query = 1;//Field number 1, used for binary encoding 
+
+    // Session ID for this query (WE ARE USING A DUMMY VALUE FOR NOW)
+    string session_id = 2;
+}
+
+// Response message - What the server sends back to the client
+message QueryResponse {
+    // SUCCESS or ERROR?    
+    bool success = 1;
+    // Error message if success == false
+    string error = 2; 
+
+    //JSON-encoded result (simplified for vertical 1)
+    // Later we will make this structured, but for now a JSON is easier
+    string result_json = 3;
+
+    // How long did the query take ? (milliseconds)
+    uint64 execution_time_ms = 4;
+}

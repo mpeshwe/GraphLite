@@ -1,0 +1,29 @@
+[workspace]
+# Defines which directories are part of this workspace
+members = [
+    "server",
+    "client",
+]
+resolver = "2"
+# Shared configuration for all crates in the workspace
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["GraphLite Dev Team"]
+
+# Workspace-wide dependencies (version managed in one place)
+[workspace.dependencies]
+# Tonic - gRPC implementation for Rust
+tonic ="0.12" 
+# Prost - Protocol Buffers implementation for Rust
+prost = "0.13"
+
+#Tokio - Asynchronous runtime for Rust
+tokio = { version = "1.48" , features = ["macros", "rt-multi-thread"] }
+
+# Graphlite dependencies 
+graphlite = {path = "../graphlite" }
+#graphlite-rust-sdk = { path="../sdk-rust" }
+
+# Serialization library
+serde_json = "1.0"

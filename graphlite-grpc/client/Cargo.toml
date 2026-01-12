@@ -1,0 +1,19 @@
+[package]
+name = "graphlite-grpc-client"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+# Inherit versions from workspace
+tonic.workspace = true
+prost.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+
+# Build dependencies- run at compile time
+[build-dependencies]
+tonic-build = "0.12"
+
+[[example]]
+name = "simple_client"
+path = "../examples/simple_client.rs"

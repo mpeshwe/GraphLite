@@ -1,0 +1,17 @@
+[package]
+name = "graphlite-grpc-server"
+version.workspace = true 
+edition.workspace = true
+
+[dependencies]
+# Inherit versions from workspace
+tonic.workspace = true
+prost.workspace = true
+tokio.workspace = true
+graphlite.workspace = true
+#graphlite-rust-sdk.workspace = true
+serde_json.workspace = true
+
+# Build dependencies- run at compile time
+[build-dependencies]
+tonic-build = "0.12"
